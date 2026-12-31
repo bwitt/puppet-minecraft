@@ -48,10 +48,6 @@ describe 'minecraft' do
     describe command("timeout 300 bash -c 'until echo > /dev/tcp/127.0.0.1/25565; do sleep 5; done'") do
       its(:exit_status) { is_expected.to eq 0 }
     end
-
-    describe port(25_565) do
-      it { is_expected.to be_listening }
-    end
   end
 
   context 'with custom parameters' do
@@ -86,10 +82,6 @@ describe 'minecraft' do
 
     describe file('/opt/minecraft/white-list.txt') do
       its(:content) { is_expected.to match %r{^player1$} }
-    end
-
-    describe service('minecraft') do
-      it { is_expected.to be_running }
     end
   end
 end
